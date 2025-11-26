@@ -51,7 +51,7 @@
 
 
 <div class="alert alert-success" id="result" role="alert">
-  A simple success alert—check it out!
+  Go Ahead And Test It Out : )
 </div>
 
 
@@ -73,9 +73,58 @@
                 document.getElementById("result").innerHTML = "Your Ans is : " + ans ;
             })
         })
+    }
+
+        document.getElementById("substract").onclick = function(){
+        const num1 = parseInt(document.getElementById("num1").value);
+        const num2 = parseInt(document.getElementById("num2").value);
+        
+        
+        fetch("http://localhost:3000/substract?a=" + num1 + "&b=" + num2)
+        .then(function(response){
+            response.text()
+            .then(function(ans){
+                document.getElementById("result").innerHTML = "Your Ans is : " + ans ;
+            })
+        })
         
 
-      }
+    }
+
+    document.getElementById("divide").onclick = function(){
+        const num1 = parseInt(document.getElementById("num1").value);
+        const num2 = parseInt(document.getElementById("num2").value);
+        
+        
+        fetch("http://localhost:3000/divide?a=" + num1 + "&b=" + num2)
+        .then(function(response){
+            response.text()
+            .then(function(ans){
+                document.getElementById("result").innerHTML = "Your Ans is : " + ans ;
+            })
+        })
+        
+
+    }
+
+
+
+    document.getElementById("multiply").onclick = function(){
+        const num1 = parseInt(document.getElementById("num1").value);
+        const num2 = parseInt(document.getElementById("num2").value);
+        
+        
+        fetch("http://localhost:3000/multiply?a=" + num1 + "&b=" + num2)
+        .then(function(response){
+            response.text()
+            .then(function(ans){
+                document.getElementById("result").innerHTML = "Your Ans is : " + ans ;
+            })
+        })
+        
+
+    }
+
 
 
 
