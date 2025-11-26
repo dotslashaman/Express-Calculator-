@@ -32,22 +32,39 @@
 
 <div class="input-group flex-nowrap shadow-lg p-3 mb-5 bg-body-tertiary rounded">
   <span class="input-group-text" id="addon-wrapping">Number 1</span>
-  <input type="text" class="form-control" placeholder="Enter First Number" aria-label="Username" aria-describedby="addon-wrapping">
+  <input type="text" id="num1" class="form-control" placeholder="Enter First Number" aria-label="Username" aria-describedby="addon-wrapping">
 </div>
 
 <div class="input-group flex-nowrap shadow-lg p-3 mb-5 bg-body-tertiary rounded">
   <span class="input-group-text" id="addon-wrapping">Number 2</span>
-  <input type="text" class="form-control" placeholder="Enter Second Number" aria-label="Username" aria-describedby="addon-wrapping">
+  <input type="text" id="num2" class="form-control" placeholder="Enter Second Number" aria-label="Username" aria-describedby="addon-wrapping">
 </div>
 
-<button type="button" class="btn btn-outline-primary">Add</button>
-<button type="button" class="btn btn-outline-secondary">Substract</button>
-<button type="button" class="btn btn-outline-success">Multiply</button>
-<button type="button" class="btn btn-outline-danger">Divide</button>
-
+<button type="button" id="add" class="btn btn-outline-primary">Add</button>
+<button type="button" id="substract" class="btn btn-outline-secondary">Substract</button>
+<button type="button" id="multiply" class="btn btn-outline-success">Multiply</button>
+<button type="button" id="divide" class="btn btn-outline-danger">Divide</button>
+<p id="result"></p>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     
     <script>
+      document.getElementById("add").onclick = function(){
+        const num1 = parseInt(document.getElementById("num1").value);
+        const num2 = parseInt(document.getElementById("num2").value);
+        
+        
+        fetch("http://localhost:3000/add?a=" + num1 + "&b=" + num2)
+        .then(function(response){
+            response.text()
+            .then(function(ans){
+                document.getElementById("result").innerHTML = ans;
+            })
+        })
+        
+
+      }
+
+
 
     </script>
 
