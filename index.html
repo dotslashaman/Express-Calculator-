@@ -22,6 +22,10 @@
         body{
             background-color:beige;
         }
+        .alert{
+            margin: 40px;
+            width: 70%;
+        }
     </style>
 
 
@@ -44,7 +48,16 @@
 <button type="button" id="substract" class="btn btn-outline-secondary">Substract</button>
 <button type="button" id="multiply" class="btn btn-outline-success">Multiply</button>
 <button type="button" id="divide" class="btn btn-outline-danger">Divide</button>
-<p id="result"></p>
+
+
+<div class="alert alert-success" id="result" role="alert">
+  A simple success alert—check it out!
+</div>
+
+
+
+
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     
     <script>
@@ -57,7 +70,7 @@
         .then(function(response){
             response.text()
             .then(function(ans){
-                document.getElementById("result").innerHTML = ans;
+                document.getElementById("result").innerHTML = "Your Ans is : " + ans ;
             })
         })
         
